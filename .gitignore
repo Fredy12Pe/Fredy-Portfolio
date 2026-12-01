@@ -93,6 +93,10 @@ next-env.d.ts
 !/public/projects/aarhus/**/*.webp
 !/public/projects/aarhus/**/*.mp4
 
+# Pink House preview photos are small and required on deploy
+!/pinkhouse/public/images/*.webp
+!/public/pinkhouse/images/*.webp
+
 # The header and footer backgrounds are small .webp files the pages load at runtime, and the
 # test pages' models are small too. Without them the deployed site shows the "needs WebGL" message.
 !/public/images/**/*.webp
