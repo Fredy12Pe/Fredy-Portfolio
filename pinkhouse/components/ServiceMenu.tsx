@@ -11,7 +11,7 @@ export function ServiceMenu({ groups, prefix, from, tbd }: { groups: ServiceGrou
 
   return (
     <div className="mt-10">
-      <div role="tablist" aria-label="Service categories" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
+      <div role="tablist" aria-label="Service categories" className="flex flex-wrap gap-2">
         {groups.map((x, i) => (
           <button
             key={x.id}

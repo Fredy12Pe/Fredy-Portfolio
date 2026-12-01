@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { RequestForm } from "@/components/RequestForm";
 import { Hero } from "@/components/HeroPicker";
 import { ServiceMenu } from "@/components/ServiceMenu";
+import { MobileMenu } from "@/components/MobileMenu";
 import {
   ArrowIcon, CalendarIcon, CarIcon, InstagramIcon, PhoneIcon, PinIcon, StarIcon, ThreadsIcon,
 } from "@/components/Icons";
@@ -19,7 +20,7 @@ const bookIsExternal = SITE.BOOKING_URL.startsWith("http");
 const bookExt = bookIsExternal ? ext : {};
 
 /* Section header: rule, mono number on the left, big title, link on the right */
-function Head({ label, title, link }: { label: string; title: string; link?: { href: string; text: string; external?: boolean } }) {
+function Head({ label, title, link }: { label: string; title: string; link?: { href: string; text: string; external?: boolean; desktopOnly?: boolean } }) {
   return (
     <div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
@@ -28,7 +29,7 @@ function Head({ label, title, link }: { label: string; title: string; link?: { h
           <h2 className="mt-3 font-serif text-[2.4rem] font-medium leading-[1] tracking-tight sm:text-6xl">{title}</h2>
         </div>
         {link && (
-          <a href={link.href} {...(link.external ? ext : {})} className="mono inline-flex items-center gap-1.5 self-start border-b border-ink pb-0.5 hover:text-pink-700 sm:mb-2 sm:self-end">
+          <a href={link.href} {...(link.external ? ext : {})} className={`mono items-center gap-1.5 self-start border-b border-ink pb-0.5 hover:text-pink-700 sm:mb-2 sm:inline-flex sm:self-end ${link.desktopOnly ? "hidden" : "inline-flex"}`}>
             {link.text} <ArrowIcon className="h-3.5 w-3.5" />
           </a>
         )}
@@ -53,7 +54,7 @@ export default function Home() {
 
       {/* ───── Top bar ───── */}
       <header className="sticky top-0 z-40 border-b border-pink-200/70 bg-pink-50/85 backdrop-blur-md">
-        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <div className="relative mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6">
           <a href="#top" className="flex items-center gap-2.5" aria-label={`${SITE.name}, back to top`}>
             <Badge size={44} />
             <span className="font-serif text-lg font-medium leading-none tracking-[0.14em] text-pink-700">PINK HOUSE</span>
@@ -64,6 +65,7 @@ export default function Home() {
             <a href="#gallery" className="hover:text-pink-700">Gallery</a>
             <a href="#visit" className="hover:text-pink-700">Hours</a>
           </nav>
+          <MobileMenu links={[{ href: "#services", label: "Services" }, { href: "#find-us", label: "Find us" }, { href: "#gallery", label: "Gallery" }, { href: "#visit", label: "Hours" }]} />
         </div>
       </header>
 
@@ -90,8 +92,11 @@ export default function Home() {
 
         {/* ───── Menu ───── */}
         <section id="services" className="band-soft py-20 sm:py-28">
-          <Head label={t.services.label} title={t.services.title} link={{ href: SITE.BOOKING_URL, text: t.nav.book, external: bookIsExternal }} />
+          <Head label={t.services.label} title={t.services.title} link={{ href: SITE.BOOKING_URL, text: t.nav.book, external: bookIsExternal, desktopOnly: true }} />
           <ServiceMenu groups={SERVICES} prefix={BASE} from={t.services.from} tbd={t.services.tbd} />
+          <a href={SITE.BOOKING_URL} {...bookExt} className="mono mt-10 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-7 text-paper hover:bg-pink-700 sm:hidden">
+            <CalendarIcon className="h-4 w-4" /> {t.hero.book}
+          </a>
         </section>
 
         {/* ───── Find us ───── */}
@@ -147,9 +152,9 @@ export default function Home() {
         {/* ───── Gallery ───── */}
         <section id="gallery" className="band-soft py-20 sm:py-28">
           <Head label={t.gallery.label} title={t.gallery.title} />
-          <ul className="no-scrollbar -mx-4 mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-4 sm:overflow-visible sm:px-0">
-            {GALLERY.map((p) => (
-              <li key={p.src} className="w-[62%] shrink-0 snap-start sm:w-auto">
+          <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-4 sm:gap-4">
+            {GALLERY.map((p, i) => (
+              <li key={p.src} className={i >= 6 ? "hidden sm:block" : ""}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`${BASE}${p.src}`} alt={p.alt} loading="lazy" decoding="async" className="aspect-[4/5] w-full rounded-xl object-cover" />
                 <div className="rule mt-3 flex items-baseline justify-between gap-2 pt-2">
