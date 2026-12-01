@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
   },
   // Ensure public folder is served correctly
   trailingSlash: false,
+  // The Pink House preview is its own static site (see /pinkhouse), copied into public/pinkhouse
+  async rewrites() {
+    return [{ source: "/pinkhouse", destination: "/pinkhouse/index.html" }];
+  },
   async redirects() {
     return [
       { source: "/redesign", destination: "/", permanent: true },

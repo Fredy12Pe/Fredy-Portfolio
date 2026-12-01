@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pink-50: #FFF5F8;
+  --color-pink-100: #FDE4EC;
+  --color-pink-200: #FBD0DF;
+  --color-pink-300: #F7A8C4;
+  --color-pink-500: #EC4E8A;
+  --color-pink-700: #B8326A;
+  --color-pink-800: #962553;
+  --color-cream: #FFFDF9;
+  --color-ink: #3A2530;
+  --color-ink-soft: #6B4A5A;
+  --font-serif: var(--font-display), "Times New Roman", serif;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-mono: var(--font-body), system-ui, sans-serif;
+  --color-paper: #FFFAFB;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible { outline: 3px solid var(--color-pink-700); outline-offset: 3px; border-radius: 6px; }
+
+/* Section label: small letter-spaced caps, like the logo */
+.label { font-family: var(--font-sans); font-size: .72rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--color-pink-700); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: 0 1.4rem; border-radius: 999px; font-weight: 800; white-space: nowrap; transition: background-color .2s, transform .2s, box-shadow .2s; }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--color-pink-700); color: #fff; box-shadow: 0 6px 18px -8px rgb(184 50 106 / .7); }
+.btn-primary:hover { background: var(--color-pink-800); }
+.btn-ghost { background: var(--color-cream); color: var(--color-pink-700); border: 1.5px solid var(--color-pink-300); }
+.btn-ghost:hover { border-color: var(--color-pink-700); }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .chev { transform: rotate(45deg); }
+
+/* Index-style details: tiny mono caps and hairline rules */
+.mono { font-family: var(--font-mono); font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.rule { border-top: 0; }
+.hair { border-top: 1px solid rgb(58 37 48 / .14); }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Full-width tinted band behind a section that sits inside the centered container */
+.band { background: var(--color-pink-100); box-shadow: 0 0 0 100vmax var(--color-pink-100); clip-path: inset(0 -100vmax); }
+.band-soft { background: #FFF0F5; box-shadow: 0 0 0 100vmax #FFF0F5; clip-path: inset(0 -100vmax); }
+
+/* Hero photo fades in each time the set changes */
+@keyframes hero-fade { from { opacity: 0; transform: scale(1.02); } to { opacity: 1; transform: none; } }
+.hero-fade { animation: hero-fade .7s ease both; }
+@media (prefers-reduced-motion: reduce) { .hero-fade { animation: none; } }

@@ -101,3 +101,8 @@ next-env.d.ts
 # Local screenshot comparisons for the mood-tracker screens
 .screens/
 !/public/projects/grove/case-study/*.mp4
+
+# Pink House standalone site (its build output is copied to public/pinkhouse)
+/pinkhouse/node_modules
+/pinkhouse/.next
+/pinkhouse/out
