@@ -26,6 +26,9 @@ const nextConfig: NextConfig = {
       { source: "/asadogrill&beer", destination: "/asadogrill/index.html" },
       { source: "/asadogrill%26beer", destination: "/asadogrill/index.html" },
       { source: "/asadogrill", destination: "/asadogrill/index.html" },
+      // L.A. Kitchen: paths are case-sensitive, so the capitalized spelling gets its own rule
+      { source: "/lakitchen", destination: "/lakitchen/index.html" },
+      { source: "/Lakitchen", destination: "/lakitchen/index.html" },
     ];
   },
   async redirects() {
