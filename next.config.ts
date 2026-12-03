@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
     return [
       { source: "/pinkhouse", destination: "/pinkhouse/index.html" },
       { source: "/besfeel", destination: "/besfeel/index.html" },
+      // Asado Grill & Beer: "&" arrives encoded as %26 from some browsers, so match both spellings
+      { source: "/asadogrill&beer", destination: "/asadogrill/index.html" },
+      { source: "/asadogrill%26beer", destination: "/asadogrill/index.html" },
+      { source: "/asadogrill", destination: "/asadogrill/index.html" },
     ];
   },
   async redirects() {
