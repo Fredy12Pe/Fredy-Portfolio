@@ -33,6 +33,10 @@ const nextConfig: NextConfig = {
       { source: "/padillas", destination: "/padillas/index.html" },
       { source: "/Padillas", destination: "/padillas/index.html" },
       { source: "/padillas/book", destination: "/padillas/book.html" },
+      // Mia Belleza Salon preview, with its appointment request page
+      { source: "/mia", destination: "/mia/index.html" },
+      { source: "/Mia", destination: "/mia/index.html" },
+      { source: "/mia/book", destination: "/mia/book.html" },
     ];
   },
   async redirects() {
