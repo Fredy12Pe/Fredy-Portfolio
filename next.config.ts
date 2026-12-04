@@ -29,6 +29,10 @@ const nextConfig: NextConfig = {
       // L.A. Kitchen: paths are case-sensitive, so the capitalized spelling gets its own rule
       { source: "/lakitchen", destination: "/lakitchen/index.html" },
       { source: "/Lakitchen", destination: "/lakitchen/index.html" },
+      // Padillas Barbershop preview, with its reserve-a-chair page
+      { source: "/padillas", destination: "/padillas/index.html" },
+      { source: "/Padillas", destination: "/padillas/index.html" },
+      { source: "/padillas/book", destination: "/padillas/book.html" },
     ];
   },
   async redirects() {

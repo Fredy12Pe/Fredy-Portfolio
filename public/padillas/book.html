@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserve a Chair · Padillas Barbershop (Preview)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0E0E;--fg:#F5F5F5;--muted:#B5B5B5;--dim:#A3A3A3;--line:#2A2A2A;--red:#D62828;--navy:#1D3557;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Archivo,Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;letter-spacing:.08em}
+.brand img{width:58px;height:40px;object-fit:cover;border-radius:4px}
+.links{display:flex;gap:28px;font-size:12px;font-weight:500;letter-spacing:.08em}.links a{color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lang{display:flex;border:1px solid #3A3A3A}
+.lang button{width:44px;min-height:42px;border:0;background:transparent;color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.08em;cursor:pointer}
+.lang button.on{background:var(--fg);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;font-weight:700;font-size:12px;letter-spacing:.08em;background:var(--fg);color:var(--bg);border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--fg)}
+.pole{height:6px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,var(--fg) 14px 28px,var(--navy) 28px 42px,var(--fg) 42px 56px);animation:pole 2.4s linear infinite}
+@keyframes pole{to{background-position:79.2px 0}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+main{padding-top:48px;padding-bottom:96px;display:flex;flex-direction:column;gap:40px;animation:up .8s var(--ease) both}
+.back{font-size:12px;color:var(--muted);min-height:44px;display:inline-flex;align-items:center}
+h1{font-size:28px;font-weight:400;margin:12px 0}
+.sub{font-size:12px;color:var(--muted);text-transform:none}
+.grid{display:flex;flex-wrap:wrap;gap:48px}
+.pick{flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:24px}
+h2{font-size:13px;font-weight:600}
+.cols{display:flex;flex-wrap:wrap;gap:40px}
+.cal{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.mhead{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.mhead button{background:none;border:0;color:var(--fg);width:44px;height:44px;cursor:pointer;font-size:18px}
+.mhead button:disabled{color:#555;cursor:default}
+.wk,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wk{font-size:11px;color:var(--dim);text-align:center;text-transform:none}
+.days button{height:44px;border:0;background:none;color:var(--fg);font-size:12px;cursor:pointer}
+.days button:disabled{color:#555;cursor:default}
+.days button.on{background:var(--fg);color:var(--bg);font-weight:700}
+.times{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.times p{font-size:12px;text-transform:none;min-height:44px;display:flex;align-items:center}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.slots button{min-height:44px;font-size:12px;border:1px solid var(--fg);background:none;color:var(--fg);cursor:pointer}
+.slots button.on{background:var(--fg);color:var(--bg);font-weight:700}
+.note{font-size:11px;color:var(--dim);text-transform:none}
+aside{flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:16px;border-left:1px solid var(--line);padding-left:32px}
+label{display:flex;flex-direction:column;gap:8px;font-size:11px;color:var(--dim)}
+select{background:var(--bg);color:var(--fg);border:1px solid #3A3A3A;padding:0 12px;min-height:44px;font-size:12px;text-transform:uppercase}
+.sum{font-size:12px;line-height:1.9}
+#done{display:none;font-size:12px;color:var(--muted);text-transform:none;line-height:1.6}
+@media (max-width:760px){.links{display:none}.wrap{padding:0 20px}aside{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:24px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="/padillas"><img src="/padillas/img/logo.jpg" alt="">PADILLAS BARBERSHOP</a>
+    <div class="links">
+      <a href="/padillas" data-i18n="home">Home</a>
+      <a href="/padillas#about" data-i18n="about">About Us</a>
+      <a href="/padillas#team" data-i18n="barbers">Barbers</a>
+      <a href="/padillas#gallery" data-i18n="gallery">Our Gallery</a>
+    </div>
+    <div class="actions">
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" class="on" aria-pressed="true">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
+      <a class="btn ghost" href="/padillas#contact" data-i18n="contact">Contact Us</a>
+      <a class="btn" href="/padillas/book.html" data-i18n="book">Book Now</a>
+    </div>
+  </nav>
+  <div class="pole" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <div>
+    <a class="back" href="/padillas">‹&nbsp;<span data-i18n="back">Back</span></a>
+    <h1 data-i18n="title">Reserve a Chair</h1>
+    <p class="sub" data-i18n="sub">Walk-ins are always welcome — or pick a time and skip the wait.</p>
+  </div>
+  <div class="grid">
+    <div class="pick">
+      <h2 data-i18n="pick">Select a date &amp; time</h2>
+      <div class="cols">
+        <div class="cal">
+          <div class="mhead"><button type="button" id="prev" data-aria="prevM" aria-label="Previous month">‹</button><span id="month"></span><button type="button" id="next" data-aria="nextM" aria-label="Next month">›</button></div>
+          <div class="wk" id="wk"></div>
+          <div class="days" id="days"></div>
+        </div>
+        <div class="times">
+          <p id="avail"></p>
+          <div class="slots" id="slots"></div>
+          <p class="note" data-i18n="sample">Sample times — connect to the shop’s real booking calendar.</p>
+        </div>
+      </div>
+    </div>
+    <aside>
+      <h2 data-i18n="details">Service details</h2>
+      <label><span data-i18n="service">Service</span><select id="svc"></select></label>
+      <label><span data-i18n="barber">Barber</span><select id="barber"></select></label>
+      <div class="sum"><div id="sName" style="font-weight:700"></div><div id="sBarber"></div><div data-i18n="price">[$ Price]</div><div id="sWhen"></div><div style="color:var(--dim)">4531 Philadelphia St, Ste B102, Chino</div></div>
+      <button class="btn" type="button" id="go" data-i18n="nextBtn">Next</button>
+      <p id="done" data-i18n="done">Preview only: on the live site this would hold your chair and text you a confirmation.</p>
+      <p class="note"><span data-i18n="call">Prefer to call?</span> <a href="tel:+19096283859" style="text-decoration:underline">(909) 628-3859</a></p>
+    </aside>
+  </div>
+</main>
+
+<script>
+const T={
+en:{home:'Home',about:'About Us',barbers:'Barbers',gallery:'Our Gallery',contact:'Contact Us',book:'Book Now',back:'Back',
+title:'Reserve a Chair',sub:'Walk-ins are always welcome — or pick a time and skip the wait.',pick:'Select a date & time',prevM:'Previous month',nextM:'Next month',
+wk:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],months:['January','February','March','April','May','June','July','August','September','October','November','December'],
+sample:'Sample times — connect to the shop’s real booking calendar.',details:'Service details',service:'Service',barber:'Barber',price:'[$ Price]',nextBtn:'Next',call:'Prefer to call?',
+done:'Preview only: on the live site this would hold your chair and text you a confirmation.',
+svc:['Haircut','Children’s Haircut','Line Up','Neck Trim','Head Shave','Haircut + Shave','Shave Only','Men’s Waxing + Facials'],
+any:'Any available barber',with:'With ',avail:(w,d,m)=>`Availability for ${w} ${d} ${m}`,when:(d,m,y,t)=>`${m} ${d}, ${y} at ${t}`,
+docTitle:'Reserve a Chair · Padillas Barbershop (Preview)'},
+es:{home:'Inicio',about:'Nosotros',barbers:'Barberos',gallery:'Galería',contact:'Contacto',book:'Reservar',back:'Regresar',
+title:'Aparta Tu Silla',sub:'Siempre puedes venir sin cita — o escoge una hora y no esperes.',pick:'Escoge fecha y hora',prevM:'Mes anterior',nextM:'Mes siguiente',
+wk:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],months:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],
+sample:'Horarios de ejemplo — conectar al calendario real de la barbería.',details:'Detalles del servicio',service:'Servicio',barber:'Barbero',price:'[$ Precio]',nextBtn:'Siguiente',call:'¿Prefieres llamar?',
+done:'Solo es una vista previa: en el sitio real esto apartaría tu silla y te mandaría un mensaje de confirmación.',
+svc:['Corte de cabello','Corte para niños','Línea','Recorte de nuca','Rasurado de cabeza','Corte + Rasurado','Solo Rasurado','Depilación + Faciales'],
+any:'Cualquier barbero disponible',with:'Con ',avail:(w,d,m)=>`Disponibilidad para el ${w.toLowerCase()} ${d} de ${m}`,when:(d,m,y,t)=>`${d} de ${m} de ${y} a las ${t}`,
+docTitle:'Aparta Tu Silla · Padillas Barbershop (Vista previa)'}
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const today=new Date();today.setHours(0,0,0,0);
+const S={lang:'en',y:today.getFullYear(),m:today.getMonth(),d:new Date(today),time:'10:00 AM',svc:0,barber:0};
+const SLOTS={wk:['9:00 AM','9:30 AM','10:00 AM','11:00 AM','12:00 PM','1:30 PM','2:30 PM','4:00 PM','5:00 PM'],sat:['8:00 AM','8:30 AM','9:30 AM','10:30 AM','11:30 AM','1:00 PM','2:00 PM','3:00 PM','4:00 PM'],sun:['8:00 AM','8:30 AM','9:00 AM','9:30 AM','10:30 AM','11:00 AM','11:30 AM','12:00 PM','12:30 PM']};
+const slotsFor=d=>d.getDay()===0?SLOTS.sun:d.getDay()===6?SLOTS.sat:SLOTS.wk;
+const wkIdx=d=>(d.getDay()+6)%7;
+function draw(){
+  const t=T[S.lang];
+  $('#month').textContent=`${t.months[S.m]} ${S.y}`;
+  $('#prev').disabled=S.y===today.getFullYear()&&S.m===today.getMonth();
+  $('#wk').innerHTML=t.wk.map(w=>`<span>${w}</span>`).join('');
+  const first=new Date(S.y,S.m,1),n=new Date(S.y,S.m+1,0).getDate();
+  let h='<span></span>'.repeat(wkIdx(first));
+  for(let i=1;i<=n;i++){const dt=new Date(S.y,S.m,i);const on=dt.getTime()===S.d.getTime();h+=`<button type="button" data-d="${i}" ${dt<today?'disabled':''} class="${on?'on':''}" aria-pressed="${on}">${i}</button>`}
+  $('#days').innerHTML=h;
+  $$('#days button').forEach(b=>b.onclick=()=>{S.d=new Date(S.y,S.m,+b.dataset.d);const s=slotsFor(S.d);if(!s.includes(S.time))S.time=s[0];draw()});
+  const sl=slotsFor(S.d);
+  $('#slots').innerHTML=sl.map(x=>`<button type="button" class="${x===S.time?'on':''}" aria-pressed="${x===S.time}">${x}</button>`).join('');
+  $$('#slots button').forEach(b=>b.onclick=()=>{S.time=b.textContent;draw()});
+  const mName=t.months[S.d.getMonth()];
+  $('#avail').textContent=t.avail(t.wk[wkIdx(S.d)],S.d.getDate(),mName);
+  const names=[t.any,'Rosa','Matt','Karen','Jasmine'];
+  $('#svc').innerHTML=t.svc.map((x,i)=>`<option value="${i}" ${i===S.svc?'selected':''}>${x}</option>`).join('');
+  $('#barber').innerHTML=names.map((x,i)=>`<option value="${i}" ${i===S.barber?'selected':''}>${x}</option>`).join('');
+  $('#sName').textContent=t.svc[S.svc];$('#sBarber').textContent=t.with+names[S.barber];
+  $('#sWhen').textContent=t.when(S.d.getDate(),mName,S.d.getFullYear(),S.time);
+}
+function setLang(l){
+  S.lang=l;const t=T[l];document.documentElement.lang=l;document.title=t.docTitle;
+  $$('[data-i18n]').forEach(el=>{const v=t[el.dataset.i18n];if(typeof v==='string')el.textContent=v});
+  $$('[data-aria]').forEach(el=>el.setAttribute('aria-label',t[el.dataset.aria]));
+  $$('.lang button').forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  try{localStorage.setItem('pad-lang',l)}catch(e){}
+  draw();
+}
+$('#prev').onclick=()=>{if(--S.m<0){S.m=11;S.y--}draw()};
+$('#next').onclick=()=>{if(++S.m>11){S.m=0;S.y++}draw()};
+$('#svc').onchange=e=>{S.svc=+e.target.value;draw()};
+$('#barber').onchange=e=>{S.barber=+e.target.value;draw()};
+$('#go').onclick=()=>{$('#done').style.display='block'};
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let saved=null;try{saved=localStorage.getItem('pad-lang')}catch(e){}
+setLang(saved==='es'||(!saved&&/^es\b/i.test(navigator.language||''))?'es':'en');
+</script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padillas Barbershop (Preview)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Padillas Barbershop in Chino, CA. Classic cuts, modern shop. Walk-ins welcome 7 days a week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0E0E;--fg:#F5F5F5;--muted:#B5B5B5;--dim:#A3A3A3;--line:#2A2A2A;--red:#D62828;--navy:#1D3557;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--fg);font-family:Archivo,Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button,input,textarea,select{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+section{scroll-margin-top:90px}
+.h2{font-size:28px;font-weight:400}
+.sub{font-size:12px;line-height:1.6;color:var(--muted);white-space:pre-line}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;font-weight:700;font-size:12px;letter-spacing:.08em;background:var(--fg);color:var(--bg);border:0;cursor:pointer;transition:transform .2s ease,opacity .2s ease}
+.btn:hover{transform:translateY(-2px);opacity:.9}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--fg)}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--bg)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;letter-spacing:.08em}
+.brand img{width:58px;height:40px;object-fit:cover;border-radius:4px}
+.links{display:flex;gap:28px;font-size:12px;font-weight:500;letter-spacing:.08em}
+.links a{color:var(--muted);transition:color .2s}.links a:hover,.links a:first-child{color:var(--fg)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lang{display:flex;border:1px solid #3A3A3A}
+.lang button{width:44px;min-height:42px;border:0;background:transparent;color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.08em;cursor:pointer}
+.lang button.on{background:var(--fg);color:var(--bg)}
+.pole{height:6px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,var(--fg) 14px 28px,var(--navy) 28px 42px,var(--fg) 42px 56px);animation:pole 2.4s linear infinite}
+@keyframes pole{to{background-position:79.2px 0}}
+/* hero */
+.hero{display:flex;flex-wrap:wrap;gap:24px;padding-top:24px}
+.hero-copy{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:48px 0 24px}
+.kicker{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.12em}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
+h1{font-size:clamp(52px,7vw,96px);font-weight:800;line-height:.95;letter-spacing:-.01em;margin:20px 0}
+h1 span{font-weight:400}
+.lead{max-width:30rem;font-size:13px;line-height:1.6;color:var(--muted)}
+.hero-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.addr{font-size:12px;line-height:1.6}
+.social{display:flex;gap:6px;margin-top:8px}
+.social a{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center}
+.hero-img{flex:1 1 460px;min-width:0;height:560px;object-fit:cover}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:1px solid var(--line);margin-top:24px}
+.stats>div{padding:28px;border-right:1px solid var(--line)}.stats>div:last-child{border-right:0}
+.big{font-size:36px;font-weight:700}.big i{font-style:normal;color:var(--red)}
+.cap{font-size:11px;color:var(--dim);margin-top:6px}
+/* about */
+.about{display:flex;flex-wrap:wrap;gap:64px;align-items:center;padding:120px 32px}
+.collage{flex:1 1 460px;min-width:0;position:relative;height:500px}
+.collage img:first-child{position:absolute;left:0;top:0;width:62%;height:420px;object-fit:cover}
+.collage img:last-child{position:absolute;right:0;bottom:0;width:46%;height:300px;object-fit:cover;border:8px solid var(--bg)}
+.about-copy{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.about-copy p{font-size:13px;line-height:1.7;color:var(--muted);text-transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid #3A3A3A;padding:8px 12px;font-size:11px}
+/* services */
+.sec{padding-bottom:120px;display:flex;flex-direction:column;gap:40px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.svc{border-top:1px solid var(--line)}
+.svc-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.svc-row .n{flex:1 1 220px;font-size:13px;font-weight:600}
+.svc-row .t{flex:0 1 120px;font-size:12px;color:var(--dim)}
+.svc-row .p{flex:0 1 100px;font-size:13px}
+.svc-row .btn{font-size:11px;padding:0 20px}
+.note{font-size:11px;color:var(--dim);text-transform:none}
+/* team */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:10px;text-align:center}
+.card img,.card .ph{width:100%;aspect-ratio:4/5;object-fit:cover}
+.card .ph{background:#1A1A1A;border:1px dashed #3A3A3A;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;color:#3F3F3F}
+.card b{font-size:13px}.card small{font-size:11px;color:var(--dim)}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.revs>div{background:var(--bg);padding:32px;display:flex;flex-direction:column;gap:14px}
+.stars{letter-spacing:4px;color:var(--red)}
+.revs p{font-size:15px;line-height:1.5}.revs p+p{font-size:12px;line-height:1.6;color:var(--dim);text-transform:none}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;width:100%}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.lift{transition:translate .35s ease,filter .35s ease}.lift:hover{translate:0 -6px;filter:brightness(1.08)}
+.ulink{font-size:12px;font-weight:600;letter-spacing:.08em;text-decoration:underline;text-transform:none;min-height:44px;display:inline-flex;align-items:center}
+/* contact */
+.contact{display:flex;flex-wrap:wrap;gap:64px;padding-bottom:96px}
+.contact>div{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hours{display:grid;grid-template-columns:1fr auto;gap:6px 24px;max-width:320px;font-size:12px}
+form{flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:18px}
+label{display:flex;flex-direction:column;gap:8px;font-size:11px;font-weight:600;flex:1 1 200px}
+input,textarea{background:transparent;border:1px solid #3A3A3A;color:var(--fg);padding:12px;min-height:44px;text-transform:none}
+textarea{resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:18px}
+#sent{font-size:12px;color:var(--muted);text-transform:none;display:none}
+/* footer */
+.foot{border-top:1px solid var(--line);padding:40px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:32px;font-size:11px;line-height:2}
+.foot h4{font-weight:400;color:var(--dim);margin-bottom:8px;font-size:11px}
+.foot a{display:block}
+.band{background:var(--fg);color:var(--bg);padding:40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;border-top:6px solid var(--red)}
+.band p{font-size:22px;font-weight:500;line-height:1.25;white-space:pre-line}
+.band .btn{background:transparent;color:var(--bg);border:1px solid var(--bg)}
+.credit{margin:16px 0 32px;font-size:10px;color:var(--dim)}
+/* motion */
+@keyframes up{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.in1{animation:up .8s var(--ease) both}.in2{animation:up .8s .12s var(--ease) both}.in3{animation:up .8s .24s var(--ease) both}
+.inImg{animation:pop 1.1s .1s var(--ease) both}
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rvi{opacity:0;transform:scale(.94);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv.show,.js .rvi.show{opacity:1;transform:none}
+@media (max-width:760px){.links{display:none}.hero-img{height:420px}.about{padding:80px 20px}.wrap{padding:0 20px}.collage{height:420px}.collage img:first-child{height:340px}.collage img:last-child{height:220px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv,.js .rvi{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top"><img src="/padillas/img/logo.jpg" alt="">PADILLAS BARBERSHOP</a>
+    <div class="links">
+      <a href="#top" data-i18n="home">Home</a>
+      <a href="#about" data-i18n="about">About Us</a>
+      <a href="#team" data-i18n="barbers">Barbers</a>
+      <a href="#gallery" data-i18n="gallery">Our Gallery</a>
+    </div>
+    <div class="actions">
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" class="on" aria-pressed="true">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button></div>
+      <a class="btn ghost" href="#contact" data-i18n="contact">Contact Us</a>
+      <a class="btn" href="/padillas/book.html" data-i18n="book">Book Now</a>
+    </div>
+  </nav>
+  <div class="pole" aria-hidden="true"></div>
+</header>
+
+<main>
+<section id="top" class="wrap hero">
+  <div class="hero-copy">
+    <div>
+      <p class="kicker in1"><span class="dot" aria-hidden="true"></span><span data-i18n="kicker">Walk-ins welcome · Open 7 days</span></p>
+      <h1 class="in2"><span data-i18n="h1a" style="font-weight:800">Classic Cuts.</span><br><span data-i18n="h1b">Modern Shop.</span></h1>
+      <p class="lead in3" data-i18n="heroP">A family barbershop on Philadelphia St in Chino. Haircuts, fades, line ups, kids’ cuts and straight-razor shaves from barbers with years behind the chair — at prices that stay fair.</p>
+    </div>
+    <div class="hero-foot">
+      <div>
+        <p class="addr">4531 Philadelphia St, Ste B102<br>Chino, CA 91710<br><a href="tel:+19096283859">(909) 628-3859</a></p>
+        <div class="social">
+          <a href="https://www.instagram.com/padillasbarbershopchino/" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></a>
+          <a href="https://www.facebook.com/search/top?q=Padillas%20Barber%20Shop%20Chino" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3.5h2V21h3.5v-8.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></svg></a>
+        </div>
+      </div>
+      <a class="btn" href="#services" data-i18n="services">Services</a>
+    </div>
+  </div>
+  <img class="hero-img inImg" src="/padillas/img/welcome.jpg" alt="Padillas Barbershop entrance under its red, white and blue awning" fetchpriority="high">
+</section>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="rv"><div class="big">4.6 <i>★</i></div><div class="cap" data-i18n="s1">59 Google reviews</div></div>
+    <div class="rv"><div class="big">4.2 <i>★</i></div><div class="cap" data-i18n="s2">30 Yelp reviews</div></div>
+    <div class="rv"><div class="big">5.0 <i>★</i></div><div class="cap" data-i18n="s3">Facebook rating</div></div>
+    <div class="rv"><div class="big">7</div><div class="cap" data-i18n="s4">Days a week</div></div>
+  </div>
+</div>
+
+<section id="about" class="wrap about">
+  <div class="collage">
+    <img class="rvi" src="/padillas/img/pool.jpg" alt="Inside the shop: barber chairs, TVs and the pool table" loading="lazy">
+    <img class="rvi" src="/padillas/img/sign.jpg" alt="Hand-painted Padillas Barbershop sign on a wood wall" loading="lazy">
+  </div>
+  <div class="about-copy">
+    <h2 class="h2 rv" data-i18n="aboutTitle">About Us</h2>
+    <p class="rv" data-i18n="aboutP1">Padillas Barbershop moved from its longtime spot on Riverside Dr to a brand-new shop at Philadelphia St and Ramona Ave — and plenty of regulars followed their barbers over. The new space is clean, bright and airy, with new chairs and room to breathe.</p>
+    <p class="rv" data-i18n="aboutP2">It’s built for families: cartoons and movies on the TVs for the kids, a pool table for whoever’s waiting, and enough barbers on the floor that walk-ins move fast.</p>
+    <div class="chips rv" id="perks"></div>
+  </div>
+</section>
+
+<section id="services" class="wrap sec">
+  <div class="sec-head">
+    <div><h2 class="h2 rv" data-i18n="servTitle">Our Services</h2><p class="sub" data-i18n="servSub" style="margin-top:12px">No appointment needed.
+Walk in any day of the week.</p></div>
+    <img class="rvi" src="/padillas/img/christy.jpg" alt="Textured fade" style="width:180px;height:150px;object-fit:cover;object-position:center 20%" loading="lazy">
+  </div>
+  <div class="svc" id="svc"></div>
+  <p class="note" data-i18n="payNote">Cash or card (small card fee applies). Prices shown as placeholders until the shop confirms its menu.</p>
+</section>
+
+<section id="team" class="wrap sec">
+  <div class="sec-head"><h2 class="h2 rv" data-i18n="teamTitle">Meet the Barbers</h2><p class="sub" data-i18n="teamSub" style="text-align:right">Names our regulars
+ask for by name</p></div>
+  <div class="team">
+    <div class="card rv lift"><img src="/padillas/img/rosy.jpg" alt="Rosa cutting a client's hair" style="object-position:75% center" loading="lazy"><b>Rosa “Rosie”</b><small data-i18n="rRosa">Detailed, friendly cuts</small></div>
+    <div class="card rv lift"><div class="ph" role="img" aria-label="Matt">M</div><b>Matt</b><small data-i18n="role">[Role / specialty]</small></div>
+    <div class="card rv lift"><div class="ph" role="img" aria-label="Karen">K</div><b>Karen</b><small data-i18n="role">[Role / specialty]</small></div>
+    <div class="card rv lift"><div class="ph" role="img" aria-label="Jasmine">J</div><b>Jasmine</b><small data-i18n="role">[Role / specialty]</small></div>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-head"><h2 class="h2 rv" data-i18n="revTitle">What Clients Say</h2><a class="ulink" href="https://www.yelp.com/biz/padillas-barber-shop-chino-2" data-i18n="revAll">→ Read all reviews</a></div>
+  <div class="revs" id="revs"></div>
+  <p class="note" data-i18n="revNote">Concept note: swap these summaries for real quoted reviews once the shop approves which ones to feature.</p>
+</section>
+
+<section id="gallery" class="wrap sec" style="align-items:center;gap:16px">
+  <h2 class="h2 rv" data-i18n="galTitle">Gallery</h2>
+  <p class="sub" data-i18n="galSub" style="margin-bottom:24px">Fresh from the shop</p>
+  <div class="gal">
+    <img class="rvi lift" src="/padillas/img/christy.jpg" alt="Textured fade" loading="lazy">
+    <img class="rvi lift" src="/padillas/img/ball.jpg" alt="Kid's fade with a design" loading="lazy">
+    <img class="rvi lift" src="/padillas/img/kids.jpg" alt="Barber cutting a young client's hair" loading="lazy">
+    <img class="rvi lift" src="/padillas/img/happy.jpg" alt="Barber and a happy client" loading="lazy">
+    <img class="rvi lift" src="/padillas/img/barbers.jpg" alt="Barbers at work with the waiting area in front" loading="lazy">
+    <img class="rvi lift" src="/padillas/img/soon.jpg" alt="The shop floor and pool table" loading="lazy">
+    <img class="rvi lift" src="/padillas/img/rosy.jpg" alt="Rosa at work" loading="lazy">
+    <img class="rvi lift" src="/padillas/img/pool.jpg" alt="Pool table and chairs" loading="lazy">
+  </div>
+  <a class="ulink" href="https://www.instagram.com/padillasbarbershopchino/" data-i18n="galMore" style="margin-top:16px">→ More on @padillasbarbershopchino</a>
+</section>
+
+<section id="contact" class="wrap contact">
+  <div>
+    <h2 class="h2 rv" data-i18n="conTitle">Visit Us</h2>
+    <p class="addr">4531 Philadelphia St, Ste B102<br>Chino, CA 91710<br><span style="color:var(--dim)" data-i18n="corner">Philadelphia St &amp; Ramona Ave</span></p>
+    <div class="hours">
+      <span data-i18n="d1">Mon – Fri</span><span>9 AM – 6 PM</span>
+      <span data-i18n="d2">Saturday</span><span>8 AM – 5 PM</span>
+      <span data-i18n="d3">Sunday</span><span>8 AM – 1 PM</span>
+    </div>
+    <p class="kicker"><span class="dot" aria-hidden="true"></span><span data-i18n="walkins">Walk-ins always welcome</span></p>
+    <a href="tel:+19096283859" style="font-size:12px;font-weight:600;min-height:44px;display:inline-flex;align-items:center">(909) 628-3859</a>
+  </div>
+  <form class="rv" id="form">
+    <label><span data-i18n="fName">Full name *</span><input type="text" required data-ph="fNamePh" placeholder="Your name"></label>
+    <div class="row">
+      <label><span data-i18n="fPhone">Phone number</span><input type="tel" placeholder="(909) 000-0000"></label>
+      <label><span data-i18n="fEmail">Email *</span><input type="email" required data-ph="fEmailPh" placeholder="you@email.com"></label>
+    </div>
+    <label><span data-i18n="fMsg">Message</span><textarea rows="4" data-ph="fMsgPh" placeholder="What can we help with?"></textarea></label>
+    <button class="btn" type="submit" style="align-self:flex-start" data-i18n="fSend">Send Message</button>
+    <p id="sent" data-i18n="sent">Preview only: on the live site this sends your message to the shop.</p>
+  </form>
+</section>
+</main>
+
+<footer class="wrap">
+  <div class="foot">
+    <div><h4 data-i18n="ftMap">Sitemap</h4><a href="#top" data-i18n="home">Home</a><a href="/padillas/book.html" data-i18n="book">Book Now</a><a href="#about" data-i18n="about">About Us</a><a href="#team" data-i18n="barbers">Barbers</a><a href="#gallery" data-i18n="gallery">Our Gallery</a></div>
+    <div><h4 data-i18n="ftLoc">Location</h4>4531 Philadelphia St, Ste B102<br>Chino, CA 91710</div>
+    <div><h4 data-i18n="ftFollow">Follow us</h4><a href="https://www.instagram.com/padillasbarbershopchino/">Instagram</a><a href="https://www.facebook.com/search/top?q=Padillas%20Barber%20Shop%20Chino">Facebook</a><a href="https://www.yelp.com/biz/padillas-barber-shop-chino-2">Yelp</a></div>
+    <div><h4 data-i18n="contact">Contact Us</h4>(909) 628-3859<br><span data-i18n="open7">Open 7 days</span></div>
+  </div>
+  <div class="band"><p data-i18n="band">Your neighborhood chair
+in Chino</p><a class="btn" href="/padillas/book.html"><span data-i18n="book">Book Now</span>&nbsp;→</a></div>
+  <p class="credit" data-i18n="credit">© 2026 Padillas Barbershop · Website concept by Fredy Pedro</p>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+const T={
+en:{home:'Home',about:'About Us',barbers:'Barbers',gallery:'Our Gallery',contact:'Contact Us',book:'Book Now',services:'Services',
+kicker:'Walk-ins welcome · Open 7 days',h1a:'Classic Cuts.',h1b:'Modern Shop.',
+heroP:'A family barbershop on Philadelphia St in Chino. Haircuts, fades, line ups, kids’ cuts and straight-razor shaves from barbers with years behind the chair — at prices that stay fair.',
+s1:'59 Google reviews',s2:'30 Yelp reviews',s3:'Facebook rating',s4:'Days a week',aboutTitle:'About Us',
+aboutP1:'Padillas Barbershop moved from its longtime spot on Riverside Dr to a brand-new shop at Philadelphia St and Ramona Ave — and plenty of regulars followed their barbers over. The new space is clean, bright and airy, with new chairs and room to breathe.',
+aboutP2:'It’s built for families: cartoons and movies on the TVs for the kids, a pool table for whoever’s waiting, and enough barbers on the floor that walk-ins move fast.',
+perks:['Walk-ins welcome','Kid-friendly','Pool table','New chairs'],
+servTitle:'Our Services',servSub:'No appointment needed.\nWalk in any day of the week.',time:'[Time]',price:'[$ Price]',
+svc:['Haircut','Children’s Haircut','Line Up','Neck Trim','Head Shave','Haircut + Shave','Shave Only','Men’s Waxing + Facials'],
+payNote:'Cash or card (small card fee applies). Prices shown as placeholders until the shop confirms its menu.',
+teamTitle:'Meet the Barbers',teamSub:'Names our regulars\nask for by name',rRosa:'Detailed, friendly cuts',role:'[Role / specialty]',
+revTitle:'What Clients Say',revAll:'→ Read all reviews',revNote:'Concept note: swap these summaries for real quoted reviews once the shop approves which ones to feature.',
+rev:[['Clean, modern and fair','Reviewers describe a clean, welcoming shop with prices that beat most barbershops in the area.'],['Great with kids','Parents love the cartoons on the TVs and how patient the barbers are with younger clients.'],['Quick walk-ins','With several barbers working, wait times stay short — and there’s a pool table if you do wait.']],
+galTitle:'Gallery',galSub:'Fresh from the shop',galMore:'→ More on @padillasbarbershopchino',
+conTitle:'Visit Us',corner:'Philadelphia St & Ramona Ave',d1:'Mon – Fri',d2:'Saturday',d3:'Sunday',walkins:'Walk-ins always welcome',
+fName:'Full name *',fNamePh:'Your name',fPhone:'Phone number',fEmail:'Email *',fEmailPh:'you@email.com',fMsg:'Message',fMsgPh:'What can we help with?',fSend:'Send Message',
+sent:'Preview only: on the live site this sends your message to the shop.',
+ftMap:'Sitemap',ftLoc:'Location',ftFollow:'Follow us',open7:'Open 7 days',band:'Your neighborhood chair\nin Chino',
+credit:'© 2026 Padillas Barbershop · Website concept by Fredy Pedro',title:'Padillas Barbershop (Preview)'},
+es:{home:'Inicio',about:'Nosotros',barbers:'Barberos',gallery:'Galería',contact:'Contacto',book:'Reservar',services:'Servicios',
+kicker:'Sin cita · Abierto los 7 días',h1a:'Cortes Clásicos.',h1b:'Barbería Moderna.',
+heroP:'Una barbería familiar en Philadelphia St en Chino. Cortes, fades, líneas, cortes para niños y rasurado con navaja, de barberos con años de experiencia — a precios justos.',
+s1:'59 reseñas en Google',s2:'30 reseñas en Yelp',s3:'Calificación en Facebook',s4:'Días a la semana',aboutTitle:'Sobre Nosotros',
+aboutP1:'Padillas Barbershop se mudó de su lugar de siempre en Riverside Dr a una barbería nueva en Philadelphia St y Ramona Ave — y muchos clientes de siempre siguieron a sus barberos. El nuevo espacio es limpio, iluminado y amplio, con sillas nuevas.',
+aboutP2:'Está hecha para las familias: caricaturas y películas en las teles para los niños, una mesa de billar para quien espera, y suficientes barberos para que los clientes sin cita pasen rápido.',
+perks:['Sin cita','Para toda la familia','Mesa de billar','Sillas nuevas'],
+servTitle:'Nuestros Servicios',servSub:'No necesitas cita.\nVen cualquier día de la semana.',time:'[Tiempo]',price:'[$ Precio]',
+svc:['Corte de cabello','Corte para niños','Línea','Recorte de nuca','Rasurado de cabeza','Corte + Rasurado','Solo Rasurado','Depilación + Faciales'],
+payNote:'Efectivo o tarjeta (con un pequeño cargo por tarjeta). Precios de ejemplo hasta que la barbería confirme su menú.',
+teamTitle:'Conoce a los Barberos',teamSub:'Los nombres que nuestros\nclientes piden',rRosa:'Cortes detallados y amables',role:'[Rol / especialidad]',
+revTitle:'Lo Que Dicen los Clientes',revAll:'→ Ver todas las reseñas',revNote:'Nota del concepto: cambiar estos resúmenes por reseñas reales cuando la barbería apruebe cuáles mostrar.',
+rev:[['Limpia, moderna y justa','Las reseñas hablan de una barbería limpia y acogedora, con precios mejores que la mayoría en la zona.'],['Excelentes con los niños','A los papás les encantan las caricaturas en las teles y la paciencia de los barberos con los más pequeños.'],['Sin cita y rápido','Con varios barberos trabajando, la espera es corta — y si esperas, hay mesa de billar.']],
+galTitle:'Galería',galSub:'Directo de la barbería',galMore:'→ Más en @padillasbarbershopchino',
+conTitle:'Visítanos',corner:'Philadelphia St y Ramona Ave',d1:'Lun – Vie',d2:'Sábado',d3:'Domingo',walkins:'Siempre bienvenidos sin cita',
+fName:'Nombre completo *',fNamePh:'Tu nombre',fPhone:'Teléfono',fEmail:'Correo *',fEmailPh:'tu@correo.com',fMsg:'Mensaje',fMsgPh:'¿En qué te podemos ayudar?',fSend:'Enviar Mensaje',
+sent:'Solo es una vista previa: en el sitio real este mensaje le llega a la barbería.',
+ftMap:'Mapa del sitio',ftLoc:'Ubicación',ftFollow:'Síguenos',open7:'Abierto los 7 días',band:'Tu silla de barrio\nen Chino',
+credit:'© 2026 Padillas Barbershop · Concepto web por Fredy Pedro',title:'Padillas Barbershop (Vista previa)'}
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let io;
+function watch(els){els.forEach(el=>io?io.observe(el):el.classList.add('show'))}
+function render(l){
+  const t=T[l];
+  $('#perks').innerHTML=t.perks.map(p=>`<span>${p}</span>`).join('');
+  $('#svc').innerHTML=t.svc.map(n=>`<div class="svc-row rv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 5v6a4 4 0 0 0 4 4h10M15 11l4 4-4 4"/></svg><span class="n">${n}</span><span class="t">${t.time}</span><span class="p">${t.price}</span><a class="btn" href="/padillas/book.html">${t.book}</a></div>`).join('');
+  $('#revs').innerHTML=t.rev.map(r=>`<div class="rv"><div class="stars" role="img" aria-label="5 stars">★★★★★</div><p>${r[0]}</p><p>${r[1]}</p></div>`).join('');
+  watch($$('#svc .rv,#revs .rv'));
+}
+function setLang(l){
+  const t=T[l];
+  document.documentElement.lang=l;document.title=t.title;
+  $$('[data-i18n]').forEach(el=>{const v=t[el.dataset.i18n];if(typeof v==='string')el.textContent=v});
+  $$('[data-ph]').forEach(el=>el.placeholder=t[el.dataset.ph]);
+  $$('.lang button').forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  render(l);
+  try{localStorage.setItem('pad-lang',l)}catch(e){}
+}
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let saved=null;try{saved=localStorage.getItem('pad-lang')}catch(e){}
+setLang(saved==='es'||(!saved&&/^es\b/i.test(navigator.language||''))?'es':'en');
+watch($$('.rv,.rvi'));
+$('#form').addEventListener('submit',e=>{e.preventDefault();$('#sent').style.display='block'});
+</script>
+</body>
+</html>
